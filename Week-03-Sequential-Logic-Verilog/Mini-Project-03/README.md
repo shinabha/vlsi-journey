@@ -32,3 +32,7 @@ Completed and simulated. Tools: Icarus Verilog, GTKWave.
 - Trailing comma after the last port connection
 - Output declaration order (needs: direction, type, width, name)
 - Missing clock generation in the first counter testbench
+
+## Concept Notes
+- count is reg inside the counter (assigned in an always block) and wire in the testbench (driven by the module output port).
+- The 15 to 0 wrap comes from count <= count + 1 on a 4-bit register: 16 does not fit in 4 bits, so the top bit is dropped.
